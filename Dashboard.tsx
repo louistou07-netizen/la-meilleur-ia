@@ -1,5 +1,6 @@
+
 import React, { useState } from 'react';
-import { NexusModule, User } from './types';
+import { NexusModule, User } from '../types';
 import { 
   Zap, 
   MessageSquare, 
@@ -14,6 +15,9 @@ import {
   X,
   ShieldCheck,
   Check,
+  Share2,
+  Copy,
+  ExternalLink,
   Link as LinkIcon
 } from 'lucide-react';
 import { LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
@@ -142,6 +146,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigate, user, language }) => 
         });
       }
     } catch (err) {
+      // Fallback
       const textArea = document.createElement("textarea");
       textArea.value = officialUrl;
       document.body.appendChild(textArea);
@@ -155,6 +160,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigate, user, language }) => 
     if ('vibrate' in navigator) navigator.vibrate([30, 10, 30]);
   };
 
+  // Add missing handlePaypalClick function to process the PayPal redirection.
   const handlePaypalClick = () => {
     const business = PAYPAL_EMAIL;
     const item = "Nexus Elite Subscription";

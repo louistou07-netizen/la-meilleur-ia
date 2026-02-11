@@ -1,7 +1,8 @@
+
 import React, { useState } from 'react';
 import { Palette, Sparkles, Download, History, Loader2, Wand2, Info, AlertTriangle } from 'lucide-react';
-import { generateNexusImage } from './geminiService';
-import { User as UserType } from './types';
+import { generateNexusImage } from '../services/geminiService';
+import { User as UserType } from '../types';
 
 interface NexusCanvasProps {
   language: string;
@@ -52,6 +53,8 @@ const NexusCanvas: React.FC<NexusCanvasProps> = ({ language, user, deductCredits
 
   const handleGenerate = async () => {
     if (!prompt.trim() || isGenerating) return;
+    
+    // Déduire 5 crédits
     if (!deductCredits(5)) return;
 
     setIsGenerating(true);
@@ -91,6 +94,7 @@ const NexusCanvas: React.FC<NexusCanvasProps> = ({ language, user, deductCredits
 
       <div className="flex-1 overflow-y-auto p-8">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Controls */}
           <div className="space-y-8">
             <div className="space-y-4">
               <label className="text-sm font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider flex items-center gap-2">
@@ -148,6 +152,7 @@ const NexusCanvas: React.FC<NexusCanvasProps> = ({ language, user, deductCredits
             </div>
           </div>
 
+          {/* Viewport */}
           <div className="space-y-6">
             <div className="aspect-square w-full rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 overflow-hidden relative shadow-2xl flex items-center justify-center group">
               {isGenerating ? (
